@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML2Modules Parser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="h-dvh flex flex-col overflow-hidden bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans">
+    <header class="shrink-0 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></div>
+            <h1 class="text-base md:text-lg font-semibold tracking-tight truncate">HTML2Modules</h1>
+            <span class="hidden sm:inline text-[11px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 border border-zinc-200 dark:border-zinc-700 rounded px-2 py-0.5">parser</span>
+        </div>
+        <p class="hidden md:block text-xs text-zinc-500 dark:text-zinc-400 font-mono">@file · @export · @import · @ignore · [entry]</p>
+    </header>
+
+    <main class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 overflow-auto lg:overflow-hidden">
+        <section class="flex flex-col min-h-[45dvh] lg:min-h-0 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div class="shrink-0 px-4 md:px-6 py-2.5 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800/60">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Входной HTML</span>
+                <span id="inputStats" class="text-[11px] font-mono text-zinc-400 dark:text-zinc-600">0 симв.</span>
+            </div>
+            <textarea id="inputHtml" spellcheck="false" class="flex-1 min-h-0 w-full p-4 md:p-6 font-mono text-[13px] leading-relaxed bg-transparent resize-none outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-600" placeholder="<!-- Вставьте HTML с директивами -->"></textarea>
+        </section>
+
+        <section class="flex flex-col min-h-[45dvh] lg:min-h-0 bg-white dark:bg-zinc-900">
+            <div class="shrink-0 px-4 md:px-6 py-2.5 flex items-center gap-3 border-b border-zinc-100 dark:border-zinc-800/60 overflow-hidden">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 shrink-0">Результат</span>
+                <div id="tabs" class="flex gap-1 overflow-x-auto scrollbar-none"></div>
+                <button id="copyBtn" class="ml-auto shrink-0 text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">Копировать</button>
+            </div>
+            <textarea id="outputContent" readonly spellcheck="false" class="flex-1 min-h-0 w-full p-4 md:p-6 font-mono text-[13px] leading-relaxed bg-zinc-950 text-zinc-100 resize-none outline-none" placeholder="Нажмите Process"></textarea>
+        </section>
+    </main>
+
+    <footer class="shrink-0 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+            <button id="processBtn" class="text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white transition-colors">Process</button>
+            <button id="sampleBtn" class="text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">Sample</button>
+            <button id="clearBtn" class="text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">Clear</button>
+            <button id="downloadBtn" class="text-[11px] font-mono uppercase tracking-wider px-3 py-1.5 rounded border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors disabled:opacity-40 disabled:pointer-events-none" disabled>Download ZIP</button>
+        </div>
+        <div id="statusBar" class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 whitespace-nowrap">IN 0 · OUT 0 FILES</div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
