@@ -1,3 +1,4 @@
+import "./style.css";
 const els = {
     input: document.getElementById('inputHtml'),
     output: document.getElementById('outputContent'),
