@@ -20,7 +20,8 @@ const getEntries = () => {
     "tic-tac-toe",
     "ptot",
     "openapi",
-    "html2modules"
+    "html2modules",
+    "pocker-rank"
   ];
 
   const input: Record<string, string> = {
